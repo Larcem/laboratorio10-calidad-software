@@ -10,18 +10,18 @@
 
 ## 2. Objetivo de la revisión
 
-Evaluar los resultados obtenidos durante la implementación del proceso de calidad de software, verificando el cumplimiento de los requisitos funcionales, las pruebas automatizadas, el análisis estático, la trazabilidad y el registro de incidencias.
+Evaluar los resultados obtenidos durante la implementación del proceso de calidad de software, verificando el cumplimiento de los requisitos funcionales, las pruebas automatizadas, el análisis estático, la trazabilidad y la automatización de controles mediante GitHub Actions.
 
 ## 3. Evaluación de criterios
 
 | Criterio | Resultado | Evidencia | Observación |
 |---|---|---|---|
-| Requisitos funcionales | Cumple | P4 – Matriz de trazabilidad | Los tres requisitos tienen pruebas asociadas. |
-| Pruebas automatizadas | Cumple | Ejecución de unittest | Las cuatro pruebas aprobaron en la versión corregida. |
-| Corrección de defectos | Cumple | P3 – Incidencia INC-01 | Se corrigió la condición del límite de descuento. |
-| Análisis estático | Cumple | Ejecución de Ruff | No se encontraron problemas en la versión corregida. |
-| Trazabilidad | Pendiente de verificación documental | P4 – Matriz de trazabilidad | Se deben comprobar los enlaces o rutas de las evidencias. |
-| Automatización con GitHub Actions | Pendiente de verificación | Workflow de GitHub Actions | Se debe confirmar una ejecución exitosa del flujo. |
+| Requisitos funcionales | Cumple | P4 – Matriz de trazabilidad | Los tres requisitos tienen pruebas asociadas y resultados aprobados. |
+| Pruebas automatizadas | Cumple | unittest | Las cuatro pruebas aprobaron en la versión corregida. |
+| Corrección de defectos | Cumple | P3 – Incidencia INC-01 | Se corrigió el error en el límite de aplicación del descuento. |
+| Análisis estático | Cumple | Ruff | El análisis final terminó sin hallazgos. |
+| Trazabilidad | Cumple | P4 – Matriz de trazabilidad | Los tres requisitos fueron relacionados con sus pruebas y resultados. |
+| Automatización | Cumple | GitHub Actions | El flujo de integración y controles finalizó correctamente. |
 
 ## 4. Hallazgos identificados
 
@@ -29,35 +29,37 @@ Evaluar los resultados obtenidos durante la implementación del proceso de calid
 
 - **Descripción:** La versión inicial no aplicaba el descuento cuando el monto era exactamente S/ 100.
 - **Causa:** Se utilizó el operador mayor que (>) en lugar de mayor o igual que (>=).
-- **Corrección:** Se modificó la condición para incluir el monto límite de S/ 100.
+- **Corrección aplicada:** Se modificó la condición para incluir el monto límite de S/ 100.
 - **Resultado:** Las cuatro pruebas automatizadas aprobaron después de la corrección.
 - **Estado:** Cerrado.
 
-### Hallazgo 02: Consolidación de evidencias
+### Hallazgo 02: Necesidad de mantener las evidencias organizadas
 
-- **Descripción:** Es necesario verificar que las capturas de las pruebas, Ruff y GitHub Actions estén guardadas y relacionadas con la misma versión corregida.
-- **Acción de mejora:** Organizar las evidencias y registrar sus rutas o enlaces en la documentación.
-- **Estado:** Pendiente de verificación.
+- **Descripción:** Para facilitar futuras revisiones, es importante conservar las evidencias de cada versión y relacionarlas con los documentos del proceso.
+- **Acción de mejora:** Mantener las capturas de pruebas, Ruff y GitHub Actions organizadas dentro del repositorio.
+- **Estado:** Implementado como parte de la organización de la entrega.
 
 ## 5. Acciones de mejora
 
-| Acción | Responsable | Plazo | Estado |
+| Acción de mejora | Responsable | Plazo | Estado |
 |---|---|---|---|
-| Organizar las evidencias de las versiones inicial y corregida | Estudiante | Antes de la entrega | Pendiente |
-| Verificar la matriz de trazabilidad con sus evidencias | Estudiante | Antes de la entrega | Pendiente |
-| Confirmar la ejecución exitosa de GitHub Actions | Estudiante | Antes de la entrega | Pendiente |
-| Revisar que todos los documentos estén en el repositorio | Estudiante | Antes de la entrega | Pendiente |
+| Mantener actualizadas las pruebas automatizadas ante cambios en el código | Estudiante | Durante futuras modificaciones | Recomendado |
+| Conservar las evidencias de cada ejecución | Estudiante | Durante el desarrollo | Implementado |
+| Mantener el flujo de GitHub Actions para verificar los cambios | Estudiante | En futuras actualizaciones | Implementado |
+| Revisar la trazabilidad cuando se agreguen nuevos requisitos | Estudiante | En futuras modificaciones | Recomendado |
 
 ## 6. Decisión de liberación
 
-**Decisión: LIBERACIÓN PENDIENTE DE CONFIRMACIÓN.**
+**DECISIÓN: LIBERACIÓN APROBADA.**
 
-La versión corregida cumple con los resultados locales conocidos: las cuatro pruebas automatizadas aprobaron y Ruff finalizó sin hallazgos. Además, se corrigió la incidencia relacionada con el límite de aplicación del descuento.
+La versión corregida cumple con los criterios de aceptación establecidos para el piloto. Las cuatro pruebas automatizadas finalizaron correctamente, los tres requisitos funcionales fueron validados, la incidencia INC-01 fue cerrada y Ruff no reportó hallazgos.
 
-Sin embargo, antes de autorizar la liberación del piloto se debe verificar que las evidencias estén completas, que la trazabilidad esté respaldada documentalmente y que GitHub Actions tenga una ejecución exitosa correspondiente a la versión final.
+Asimismo, GitHub Actions permitió automatizar la ejecución de las pruebas y el análisis estático, finalizando correctamente.
 
-La liberación se autorizará cuando se cumplan todos los criterios establecidos en el laboratorio.
+Por lo tanto, se autoriza la liberación de la versión corregida del programa como resultado del proceso de calidad implementado en el laboratorio.
 
-## 7. Conclusión de la revisión
+## 7. Conclusiones de la revisión
 
-La implementación del proceso permitió identificar y corregir un defecto funcional que afectaba el cálculo del descuento. La ejecución de las pruebas después de la corrección permitió comprobar el comportamiento esperado del programa. Como mejora, se establece la necesidad de mantener organizadas las evidencias y verificar todos los controles antes de realizar la liberación definitiva.
+La implementación del proceso permitió identificar un defecto funcional durante la evaluación inicial y corregirlo mediante una modificación en la condición de aplicación del descuento. La repetición de las pruebas permitió comprobar que el programa cumplía con los requisitos establecidos.
+
+También se comprobó la utilidad de las herramientas de análisis estático y automatización para mejorar el control de calidad del software. Finalmente, se establecieron acciones de mejora orientadas a conservar las evidencias, mantener las pruebas y verificar los cambios futuros del programa.
